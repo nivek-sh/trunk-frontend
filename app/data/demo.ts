@@ -1,6 +1,6 @@
 export type Role = 'super-admin' | 'admin' | 'editor' | 'lector'
 export type DemoState = 'normal' | 'cargando' | 'vacio' | 'error' | 'cuota' | 'suspendida' | 'sin-dominio'
-export type TenantId = 'grupo-sep' | 'liderman'
+export type TenantId = 'acme' | 'contratista'
 export type FileKind = 'folder' | 'pdf' | 'docx' | 'xlsx' | 'pptx' | 'image' | 'zip' | 'other'
 export type FileView = 'archivos' | 'recientes' | 'favoritos' | 'compartidos'
 
@@ -42,14 +42,14 @@ export interface DemoFile {
 }
 
 export const tenants: Record<TenantId, Tenant> = {
-  'grupo-sep': {
-    id: 'grupo-sep', name: 'Grupo SEP', initials: 'S', relation: 'Empresa raíz',
-    domain: 'gruposep.demo', color: '#53643a', soft: '#e9eedf', strong: '#3d4e25',
+  'acme': {
+    id: 'acme', name: 'Acme', initials: 'A', relation: 'Empresa raíz',
+    domain: 'acme.demo', color: '#53643a', soft: '#e9eedf', strong: '#3d4e25',
     storageUsed: 12.4, storageLimit: 25, userLimit: 40, people: 18,
   },
-  liderman: {
-    id: 'liderman', name: 'Liderman', initials: 'L', relation: 'Subempresa de Grupo SEP',
-    domain: 'lider.gruposep.demo', color: '#295e78', soft: '#e3eff4', strong: '#204d64',
+  contratista: {
+    id: 'contratista', name: 'Contratista', initials: 'C', relation: 'Subempresa de Acme',
+    domain: 'contratista.acme.demo', color: '#295e78', soft: '#e3eff4', strong: '#204d64',
     storageUsed: 4.8, storageLimit: 15, userLimit: 12, people: 7,
   },
 }
@@ -74,21 +74,21 @@ export const kindLabels: Record<FileKind, string> = {
 
 export const account = {
   name: 'Camila Rojas',
-  email: 'camila.rojas@gruposep.demo',
+  email: 'camila.rojas@acme.demo',
   initials: 'CR',
 }
 
 export const people = {
-  'grupo-sep': [
+  'acme': [
     { ...account, role: 'admin', status: 'Activa', color: 'plum' },
-    { name: 'Diego Fuentes', email: 'diego.fuentes@gruposep.demo', initials: 'DF', role: 'editor', status: 'Activo', color: 'blue' },
-    { name: 'Valentina Soto', email: 'valentina.soto@gruposep.demo', initials: 'VS', role: 'editor', status: 'Activa', color: 'amber' },
-    { name: 'Martín Vega', email: 'martin.vega@gruposep.demo', initials: 'MV', role: 'lector', status: 'Invitación pendiente', color: 'sage' },
+    { name: 'Diego Fuentes', email: 'diego.fuentes@acme.demo', initials: 'DF', role: 'editor', status: 'Activo', color: 'blue' },
+    { name: 'Valentina Soto', email: 'valentina.soto@acme.demo', initials: 'VS', role: 'editor', status: 'Activa', color: 'amber' },
+    { name: 'Martín Vega', email: 'martin.vega@acme.demo', initials: 'MV', role: 'lector', status: 'Invitación pendiente', color: 'sage' },
   ],
-  liderman: [
+  contratista: [
     { ...account, role: 'editor', status: 'Activa', color: 'plum' },
-    { name: 'Nicolás Vidal', email: 'nicolas.vidal@liderman.demo', initials: 'NV', role: 'admin', status: 'Activo', color: 'blue' },
-    { name: 'Martín Vega', email: 'martin.vega@liderman.demo', initials: 'MV', role: 'lector', status: 'Invitación pendiente', color: 'sage' },
+    { name: 'Nicolás Vidal', email: 'nicolas.vidal@contratista.demo', initials: 'NV', role: 'admin', status: 'Activo', color: 'blue' },
+    { name: 'Martín Vega', email: 'martin.vega@contratista.demo', initials: 'MV', role: 'lector', status: 'Invitación pendiente', color: 'sage' },
   ],
 } satisfies Record<TenantId, { name: string, email: string, initials: string, role: Role, status: string, color: string }[]>
 
@@ -105,7 +105,7 @@ function file(
 }
 
 export const demoFiles: Record<TenantId, DemoFile[]> = {
-  'grupo-sep': [
+  'acme': [
     folder('operaciones', 'Operaciones', '2026-11-23', 'Diego Fuentes'),
     folder('contratos', 'Contratos y convenios', '2026-11-21', 'Camila Rojas'),
     folder('personas', 'Gestión de personas', '2026-11-20', 'Valentina Soto'),
@@ -128,7 +128,7 @@ export const demoFiles: Record<TenantId, DemoFile[]> = {
     file('convenio', 'Convenio de prestación de servicios.docx', 'docx', '2026-11-21', 'Camila Rojas', '148 KB', { parent: 'contratos' }),
     file('induccion', 'Guía de inducción.pdf', 'pdf', '2026-11-18', 'Valentina Soto', '1,1 MB', { parent: 'personas' }),
   ],
-  liderman: [
+  contratista: [
     folder('seguridad', 'Seguridad operativa', '2026-11-23', 'Nicolás Vidal'),
     folder('equipos', 'Equipos y turnos', '2026-11-21', 'Camila Rojas'),
     file('rondas', 'Resumen de rondas — Noviembre.pdf', 'pdf', '2026-11-23', 'Nicolás Vidal', '1,9 MB', {
@@ -146,7 +146,7 @@ export const demoFiles: Record<TenantId, DemoFile[]> = {
   ],
 }
 
-export const defaultSelection: Record<TenantId, string> = { 'grupo-sep': 'informe', liderman: 'rondas' }
+export const defaultSelection: Record<TenantId, string> = { 'acme': 'informe', contratista: 'rondas' }
 
 export const sampleDownloads: Partial<Record<FileKind, string>> = {
   image: 'plano.png', pdf: 'informe.pdf', docx: 'documento.docx',
@@ -164,7 +164,7 @@ export function displayDate(date: string) {
 }
 
 export function tenantFrom(value: unknown): TenantId {
-  return value === 'liderman' ? 'liderman' : 'grupo-sep'
+  return value === 'contratista' ? 'contratista' : 'acme'
 }
 
 export function kindFrom(name: string): FileKind {

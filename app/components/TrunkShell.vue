@@ -40,7 +40,7 @@ function switchTenant(value: TenantId) {
   if (props.section === 'platform') {
     return navigateTo(location('files', { tenant: value, role: null, state: 'normal' }))
   }
-  const page = props.section === 'admin' && value === 'grupo-sep' ? 'admin' : 'files'
+  const page = props.section === 'admin' && value === 'acme' ? 'admin' : 'files'
   return navigateTo(location(page, { tenant: value, role: null, state: 'normal' }))
 }
 

@@ -8,13 +8,13 @@ const { tenant, tenantId, role, state, blocked, brand, location } = useTrunkDemo
 const email = ref(typeof route.query.correo === 'string' ? route.query.correo : '')
 const password = ref('')
 const phase = ref<'login' | 'membership'>('login')
-const invitationEmail = computed(() => email.value || 'martin.vega@gruposep.demo')
+const invitationEmail = computed(() => email.value || 'martin.vega@acme.demo')
 const invalidInvitation = computed(() => props.invitation && route.params.token !== 'demo')
 const invitationRole = computed(() => route.query.rol === 'admin' || route.query.rol === 'editor' ? route.query.rol : 'lector')
 
 function signIn() {
   if (props.platform) return navigateTo(location('platform', { role: 'super-admin', state: 'normal' }))
-  if (tenantId.value === 'grupo-sep') {
+  if (tenantId.value === 'acme') {
     phase.value = 'membership'
     return
   }
@@ -63,7 +63,7 @@ useHead(() => ({ title: title.value + ' · Trunk' }))
           <div class="entry-memberships">
             <button v-for="item in tenants" :key="item.id" class="entry-membership" @click="chooseMembership(item.id)">
               <span class="tenant-mark" :style="{ '--brand': item.color }">{{ item.initials }}</span>
-              <span class="tenant-copy"><strong>{{ item.name }}</strong><small>{{ item.relation }} · {{ roleLabels[item.id === 'grupo-sep' ? 'admin' : 'editor'] }}</small></span>
+              <span class="tenant-copy"><strong>{{ item.name }}</strong><small>{{ item.relation }} · {{ roleLabels[item.id === 'acme' ? 'admin' : 'editor'] }}</small></span>
               <ArrowRight :size="17" />
             </button>
           </div>

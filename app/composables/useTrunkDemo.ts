@@ -12,7 +12,7 @@ export function useTrunkDemo() {
     const value = route.query.rol
     if (typeof value === 'string' && Object.hasOwn(roleLabels, value)) return value as Role
     if (route.path === '/plataforma') return 'super-admin'
-    return tenantId.value === 'liderman' ? 'editor' : 'admin'
+    return tenantId.value === 'contratista' ? 'editor' : 'admin'
   })
   const state = computed<DemoState>(() => {
     const value = route.query.estado
@@ -49,9 +49,9 @@ export function useTrunkDemo() {
     const targetRole = options.role === null ? undefined : options.role ?? storedRole
     const targetState = options.state ?? state.value
     const path = page === 'platform' ? '/plataforma'
-      : page === 'login' ? (target === 'liderman' ? '/liderman/login' : '/login')
-      : page === 'admin' ? (target === 'liderman' ? '/liderman/admin' : '/admin')
-      : (target === 'liderman' ? '/liderman' : '/')
+      : page === 'login' ? (target === 'contratista' ? '/contratista/login' : '/login')
+      : page === 'admin' ? (target === 'contratista' ? '/contratista/admin' : '/admin')
+      : (target === 'contratista' ? '/contratista' : '/')
     return {
       path,
       query: {

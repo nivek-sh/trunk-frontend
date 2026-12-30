@@ -17,7 +17,7 @@ const inviteReady = ref(false)
 const membershipRows = useState('trunk-demo-people', () => structuredClone(people) as Record<string, { name: string, email: string, initials: string, role: Role, status: string, color: string }[]>)
 const currentPeople = computed(() => membershipRows.value[tenantId.value] ?? [])
 const allowedRoles = ['admin', 'editor', 'lector'] as const
-const branch = computed(() => [tenant.value, ...(tenantId.value === 'grupo-sep' ? [tenants.liderman] : [])])
+const branch = computed(() => [tenant.value, ...(tenantId.value === 'acme' ? [tenants.contratista] : [])])
 const tabs = [
   { key: 'empresa', label: 'Empresa', icon: Building2 },
   { key: 'usuarios', label: 'Personas', icon: Users },
@@ -88,13 +88,13 @@ useHead(() => ({ title: title.value + ' · Trunk' }))
         <section class="admin-card">
           <div class="admin-card-header"><div><h2>Empresas raíz</h2><p>Organizaciones asociadas a un dominio propio.</p></div><span class="empty-icon"><Building2 :size="22" /></span></div>
           <div class="company-tree">
-            <div class="company-row"><span class="tenant-mark">S</span><span class="tenant-copy"><strong>Grupo SEP</strong><small>gruposep.demo</small></span><span class="admin-status"><CircleCheck :size="12" /> Operativa</span><NuxtLink :to="location('admin', { tenant: 'grupo-sep', role: 'super-admin' })" class="button button-outline" title="Abrir Grupo SEP"><ArrowUpRight :size="15" /></NuxtLink></div>
+            <div class="company-row"><span class="tenant-mark">A</span><span class="tenant-copy"><strong>Acme</strong><small>acme.demo</small></span><span class="admin-status"><CircleCheck :size="12" /> Operativa</span><NuxtLink :to="location('admin', { tenant: 'acme', role: 'super-admin' })" class="button button-outline" title="Abrir Acme"><ArrowUpRight :size="15" /></NuxtLink></div>
             <div class="company-row"><span class="tenant-mark" style="--brand: #6c5a79">A</span><span class="tenant-copy"><strong>Alerce</strong><small>Dominio por configurar</small></span><span class="admin-status pending">Pendiente</span></div>
           </div>
         </section>
         <section class="admin-card">
           <div class="admin-card-header"><div><h2>Límites iniciales</h2><p>Configuración de la empresa raíz operativa.</p></div></div>
-          <dl class="company-summary"><div><dt>Empresa</dt><dd>Grupo SEP</dd></div><div><dt>Almacenamiento</dt><dd>25 GB</dd></div><div><dt>Personas</dt><dd>40</dd></div><div><dt>Niveles de subempresas</dt><dd>2</dd></div></dl>
+          <dl class="company-summary"><div><dt>Empresa</dt><dd>Acme</dd></div><div><dt>Almacenamiento</dt><dd>25 GB</dd></div><div><dt>Personas</dt><dd>40</dd></div><div><dt>Niveles de subempresas</dt><dd>2</dd></div></dl>
         </section>
       </div>
 

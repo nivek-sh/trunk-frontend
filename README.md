@@ -48,3 +48,7 @@ En Railway, configura:
 Tras desplegar ambos servicios, verifica `GET https://<dominio-frontend>/health` y `GET https://<dominio-frontend>/api/ready`.
 
 La API se desarrolla y despliega por separado en [trunk-backend](https://github.com/nivek-sh/trunk-backend).
+
+## Licencia
+
+[MIT](./LICENSE).
