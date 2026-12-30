@@ -1,0 +1,1 @@
+<template><AdminConsole platform /></template>
